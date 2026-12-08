@@ -732,8 +732,18 @@ main {
   .card { padding: 20px 20px 18px; border-radius: 18px; }
   .card h3, .t-title { font-size: 20px; }
   .card-foot { flex-wrap: wrap; }
+  .teaser-side {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .teaser-state { text-align: left; }
   .foot { margin-top: 44px; }
   .toast { bottom: 20px; font-size: 13px; padding: 12px 17px; border-radius: 18px; }
+}
+
+@media (max-width: 420px) {
+  .channels { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
