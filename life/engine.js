@@ -45,6 +45,89 @@
     var p = String(iso).split("-");
     return p[0] + ". " + (+p[1]) + ". " + (+p[2]) + ".";
   }
+
+  /* ───────────── 공개일 봉인 (KST 기준) ───────────── */
+
+  var KST_OFFSET = 9 * 60 * 60 * 1000;
+  var DAY_MS = 24 * 60 * 60 * 1000;
+  var WEEK_KO = ["일", "월", "화", "수", "목", "금", "토"];
+
+  function unlockTime(ep) {
+    if (!ep || !ep.unlockAt) return null;
+    var t = Date.parse(ep.unlockAt);
+    return isNaN(t) ? null : t;
+  }
+  function isLocked(ep) {
+    var t = unlockTime(ep);
+    return t !== null && Date.now() < t;
+  }
+  function kstDayIndex(ms) {
+    return Math.floor((ms + KST_OFFSET) / DAY_MS);
+  }
+  function daysUntilUnlock(ep, now) {
+    var t = unlockTime(ep);
+    if (t === null) return 0;
+    var d = kstDayIndex(t) - kstDayIndex(now == null ? Date.now() : now);
+    return d > 0 ? d : 0;
+  }
+  function releaseLabel(ep) {
+    var t = unlockTime(ep);
+    if (t === null) return ep.release || "";
+    var d = new Date(t + KST_OFFSET);
+    return d.getUTCFullYear() + ". " + (d.getUTCMonth() + 1) + ". " + d.getUTCDate() +
+      " (" + WEEK_KO[d.getUTCDay()] + ")";
+  }
+  function releaseShort(ep) {
+    var t = unlockTime(ep);
+    if (t === null) return ep.release || "";
+    var d = new Date(t + KST_OFFSET);
+    return d.getUTCFullYear() + ". " + (d.getUTCMonth() + 1) + ". " + d.getUTCDate();
+  }
+  function countdownText(ep, now) {
+    var t = unlockTime(ep) || 0;
+    var left = Math.max(0, t - (now == null ? Date.now() : now));
+    var totalMin = Math.floor(left / 60000);
+    var d = Math.floor(totalMin / 1440);
+    var h = Math.floor((totalMin % 1440) / 60);
+    var m = totalMin % 60;
+    return d + "일 " + pad2(h) + "시간 " + pad2(m) + "분 남음";
+  }
+  function lockIconSvg() {
+    return '<svg class="lock-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+      '<rect x="3.1" y="7" width="9.8" height="6.6" rx="1.2"/>' +
+      '<path d="M5.4 7V5.1a2.6 2.6 0 0 1 5.2 0V7"/>' +
+      '<circle cx="8" cy="10.3" r="1" fill="currentColor" stroke="none"/>' +
+      "</svg>";
+  }
+  function sealMedallionSvg() {
+    return '<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" aria-hidden="true" focusable="false">' +
+      '<circle cx="60" cy="60" r="54" stroke-width="1" opacity=".55"/>' +
+      '<circle cx="60" cy="60" r="48" stroke-width="1.4" stroke-dasharray="3 4" opacity=".7"/>' +
+      '<circle cx="60" cy="60" r="40" stroke-width="1" opacity=".35"/>' +
+      '<rect x="45" y="58" width="30" height="21" rx="2.5" stroke-width="2"/>' +
+      '<path d="M51.5 58V50.5a8.5 8.5 0 0 1 17 0V58" stroke-width="2"/>' +
+      '<circle cx="60" cy="67.5" r="2.6" fill="currentColor" stroke="none"/>' +
+      '<path d="M60 69.5v4.5" stroke-width="2" stroke-linecap="round"/>' +
+      "</svg>";
+  }
+
+  var lockTimer = null;
+  function lockTimerStop() {
+    if (lockTimer) { window.clearInterval(lockTimer); lockTimer = null; }
+  }
+  function lockTimerStart(ep) {
+    lockTimerStop();
+    var tick = function () {
+      if (!isLocked(ep)) { lockTimerStop(); render(); return; }
+      var v = document.getElementById("sealCountdown");
+      if (!v) { lockTimerStop(); return; }
+      v.textContent = countdownText(ep);
+      var dEl = document.getElementById("sealDday");
+      if (dEl) dEl.textContent = "D-" + daysUntilUnlock(ep);
+    };
+    lockTimer = window.setInterval(tick, 1000);
+  }
+
   function reduceMotion() {
     return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   }
@@ -333,6 +416,21 @@
   }
 
   function epCardHtml(ep) {
+    if (isLocked(ep)) {
+      var dday = daysUntilUnlock(ep);
+      var rel = releaseLabel(ep);
+      return '<a class="ep-card is-locked' + (ep.representative ? " is-featured" : "") + '" href="#/ep/' + ep.id + '" aria-label="' + esc(ep.title) + " — " + esc(rel) + ' 공개 예정, 봉인됨">' +
+        '<div class="ep-card-top"><span class="ep-no">' + ep.ordinal + " / 03</span>" +
+        '<span class="ep-badge lock">' + lockIconSvg() + "D-" + dday + " · " + esc(releaseShort(ep)) + " 공개 예정</span></div>" +
+        '<div class="ep-art" aria-hidden="true">' + motifSvg(ep.motif) + "</div>" +
+        '<h3 class="ep-title">삶<small>("' + esc(ep.name) + '")</small></h3>' +
+        '<p class="ep-date">' + esc(rel) + " 공개 · " + esc(ep.runtime) + "</p>" +
+        '<p class="ep-q">' + esc(ep.question) + "</p>" +
+        '<p class="ep-sealed-note">' + lockIconSvg() + "봉인된 기록 · 공개일에 열립니다</p>" +
+        '<div class="ep-foot"><span class="go is-dim">' + lockIconSvg() + "공개 예정 · D-" + dday + '</span>' +
+        '<span class="len">장면 ' + ep.sceneCount + " + 에필로그</span></div>" +
+        "</a>";
+    }
     var p = store.progress[ep.id];
     var chosenCount = ep.scenes.filter(function (s) { return p && p.choices && p.choices[s.id]; }).length;
     var progHtml = "";
@@ -453,6 +551,41 @@
       "<div><dt>공개</dt><dd>" + esc(ep.release) + "</dd></div>" +
       "</dl>" +
       '<p class="cover-note">장면의 대사는 재구성입니다. 날짜·수치·인용은 공공 사료로 확인했고, 사료가 갈리는 곳은 사료 카드에 함께 적었습니다.</p>' +
+      "</aside>" +
+      "</div></div></div>";
+  }
+
+  /* ───────────── 봉인된 표지 (공개 전) ───────────── */
+
+  function sealedHtml(ep) {
+    var now = Date.now();
+    var dday = daysUntilUnlock(ep, now);
+    var rel = releaseLabel(ep);
+    return '<div class="view view-sealed" data-ep="' + ep.id + '">' +
+      '<div class="wrap">' +
+      '<div class="sealed-grid">' +
+      '<div class="sealed-main">' +
+      '<span class="eyebrow"><i aria-hidden="true"></i>' + ep.ordinal + " / 03 · SEALED · " + esc(rel) + " 공개 예정</span>" +
+      '<div class="seal-medallion" aria-hidden="true">' + sealMedallionSvg() + '<span class="seal-word">봉인</span></div>' +
+      '<h1 class="cover-title sealed-title"><span class="life">삶</span><span class="name">("' + esc(ep.name) + '")</span></h1>' +
+      '<p class="sealed-q">' + esc(ep.question) + "</p>" +
+      '<div class="sealed-release"><span class="k">공개일</span><strong>' + esc(rel) + ' 00:00</strong><span class="kst">KST</span></div>' +
+      '<div class="sealed-countdown" role="timer" aria-label="공개까지 남은 시간">' +
+      '<span class="cd-cap">공개까지</span>' +
+      '<strong class="cd-value" id="sealCountdown">' + esc(countdownText(ep, now)) + "</strong>" +
+      "</div>" +
+      '<div class="sealed-actions"><a class="btn primary" href="#/">← 시리즈 목록으로</a></div>' +
+      '<p class="sealed-note">이 기록은 ' + esc(rel) + ' 00:00(KST)까지 봉인되어 있습니다. 공개 시각이 지나면 이 화면이 열립니다.</p>' +
+      "</div>" +
+      '<aside class="sealed-plate" aria-label="공개 정보">' +
+      '<div class="cover-art" aria-hidden="true">' + motifSvg(ep.motif) + "</div>" +
+      '<dl class="cover-facts">' +
+      "<div><dt>공개일</dt><dd>" + esc(rel) + ' 00:00<small>한국 표준시 (KST)</small></dd></div>' +
+      '<div><dt>남은 날</dt><dd id="sealDday">D-' + dday + "<small>공개일 기준</small></dd></div>" +
+      "<div><dt>장면</dt><dd>" + ep.sceneCount + "장면 + 에필로그</dd></div>" +
+      "<div><dt>예상 시간</dt><dd>" + esc(ep.runtime) + "</dd></div>" +
+      "</dl>" +
+      '<p class="cover-note">봉인이 풀리기 전에는 장면·선택지·에필로그가 표시되지 않습니다.</p>' +
       "</aside>" +
       "</div></div></div>";
   }
@@ -1180,6 +1313,7 @@
   };
 
   function render() {
+    lockTimerStop();
     var route = parseHash();
 
     if (route.view === "hub") {
@@ -1197,6 +1331,26 @@
 
     var ep = byId[route.epId];
     var epClass = "ep-" + ep.ordinal;
+
+    /* 공개일 봉인 — 모든 딥링크(표지·프롤로그·장면·에필로그·사료·기념관·결과)를 가로채 봉인 화면만 보여 준다 */
+    if (isLocked(ep)) {
+      document.body.className = epClass + " is-sealed";
+      if (headCrumb) {
+        headCrumb.hidden = false;
+        headCrumb.innerHTML = "<b>" + esc(ep.title) + "</b> · 공개 예정";
+      }
+      document.title = ep.title + " — " + releaseLabel(ep) + " 공개 예정 · 삶";
+      app.innerHTML = sealedHtml(ep);
+      var sealedKey = "sealed:" + ep.id;
+      if (state.lastKey !== sealedKey) scrollInstantTop();
+      state.lastKey = sealedKey;
+      state.rechoosing = null;
+      state.justChose = null;
+      hideReconToast();
+      Sound.setScene("silence");
+      lockTimerStart(ep);
+      return;
+    }
 
     if (!route.step) {
       document.body.className = epClass;
@@ -1364,6 +1518,9 @@
     render: render,
     state: state,
     data: DATA,
-    saveShareCard: saveShareCard
+    saveShareCard: saveShareCard,
+    isLocked: isLocked,
+    daysUntilUnlock: daysUntilUnlock,
+    releaseLabel: releaseLabel
   };
 })();
