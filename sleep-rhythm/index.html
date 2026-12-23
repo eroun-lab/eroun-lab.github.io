@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>수면·카페인 골든타임 계산기 — 몇 시에 자야 개운할까? | 이로운연구소</title>
+<meta name="description" content="90분 수면 사이클로 최적 취침·기상 시각을 찾고, 마지막 커피 마지노선과 20분 파워낮잠 시간대까지 바로 알려주는 무료 웹앱. 로그인 없음, 광고 없음. 이로운연구소(EROUN) 라이프 툴.">
+<meta name="theme-color" content="#070b1c">
+<link rel="canonical" href="https://eroun-lab.github.io/sleep-rhythm/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://eroun-lab.github.io/sleep-rhythm/">
+<meta property="og:title" content="수면·카페인 골든타임 계산기 · 이로운연구소">
+<meta property="og:description" content="몇 시에 자야 개운할까? 90분 수면 사이클, 마지막 커피 마지노선, 20분 파워낮잠 시간대를 한 번에.">
+<meta property="og:site_name" content="이로운연구소 EROUN">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b1c'/%3E%3Cpath d='M40 14a18 18 0 1 0 10 30A15 15 0 1 1 40 14z' fill='%23f6b26b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="stars" aria-hidden="true"></div>
+<div class="moon-glow" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#" aria-label="이로운연구소 EROUN">
+      <svg class="brand-mark" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#131a3a" stroke="#3b4680" stroke-width="2"/><path d="M40 14a18 18 0 1 0 10 30A15 15 0 1 1 40 14z" fill="#f6b26b"/></svg>
+      <span class="brand-text"><b>이로운연구소</b><span>EROUN · LIFE TOOL</span></span>
+    </a>
+    <span class="privacy-chip">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      로그인 없음 · 광고 없음 · 무료
+    </span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">SLEEP &amp; CAFFEINE · 골든타임 계산기</p>
+    <h1>몇 시에 자야 <em>개운</em>하게 일어날까?</h1>
+    <p class="lede">90분 수면 사이클과 카페인 반감기로 오늘 밤 최적 취침 시각, 마지막 커피 마지노선, 20분 파워낮잠 시간대를 한 번에 찾아줘요.</p>
+  </section>
+
+  <div class="layout">
+    <!-- ───────── 입력 패널 ───────── -->
+    <aside class="panel inputs" aria-label="수면 조건 입력">
+      <div class="tabs" role="tablist" aria-label="계산 모드">
+        <button type="button" class="tab" id="tab-wake" role="tab" aria-selected="true" aria-controls="panel-wake" tabindex="0">기상 시간 맞추기</button>
+        <button type="button" class="tab" id="tab-now" role="tab" aria-selected="false" aria-controls="panel-now" tabindex="-1">지금 바로 자면?</button>
+      </div>
+
+      <div class="tabpanel" id="panel-wake" role="tabpanel" aria-labelledby="tab-wake">
+        <div class="field">
+          <div class="field-head">
+            <label for="wake-time">목표 기상 시간</label>
+            <div class="num-wrap"><input id="wake-time" class="time-input" type="time" value="07:00" step="60" aria-describedby="wake-hint"><span class="unit">시각</span></div>
+          </div>
+          <p class="hint" id="wake-hint">이 시각에 일어나려면 몇 시에 자야 할까요?</p>
+        </div>
+      </div>
+
+      <div class="tabpanel" id="panel-now" role="tabpanel" aria-labelledby="tab-now" hidden>
+        <div class="now-card">
+          <div class="now-head"><span class="now-label">지금 시각</span><span class="now-live"><i aria-hidden="true"></i>LIVE</span></div>
+          <div class="now-clock" id="now-clock" aria-live="off">01:12</div>
+          <p class="hint">지금 누우면 기준으로 계산해요. 30초마다 자동으로 새로고침돼요.</p>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="fall-range">입면 평균 시간</label>
+          <div class="num-wrap"><output id="fall-out" class="num-static" for="fall-range">15</output><span class="unit">분</span></div>
+        </div>
+        <input id="fall-range" class="range" type="range" min="0" max="45" step="5" value="15" aria-label="입면 평균 시간 슬라이더 (분)">
+        <p class="hint">누워서 실제로 잠들기까지 걸리는 시간이에요.</p>
+      </div>
+
+      <div class="field field-last">
+        <div class="field-head">
+          <label id="sens-label">카페인 민감도</label>
+        </div>
+        <div class="seg-radios" role="radiogroup" aria-labelledby="sens-label">
+          <label class="radio-card">
+            <input type="radio" name="sens" value="normal" checked>
+            <span class="rc-title">보통</span>
+            <span class="rc-sub">반감기 5시간</span>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="sens" value="sensitive">
+            <span class="rc-title">민감</span>
+            <span class="rc-sub">반감기 7시간</span>
+          </label>
+        </div>
+        <p class="hint">커피를 조금만 마셔도 잠이 얕아진다면 <b>민감</b>을 골라요.</p>
+      </div>
+    </aside>
+
+    <!-- ───────── 결과 ───────── -->
+    <section class="results" aria-label="계산 결과">
+      <!-- 01 추천 시각 -->
+      <article class="card card-hero">
+        <div class="hero-left">
+          <span class="kicker"><i>01</i> <span id="hero-kicker">추천 취침 시각</span></span>
+          <div class="hero-time-row">
+            <span class="hero-time" id="hero-time">23:15</span>
+            <span class="day-tag" id="hero-day">오늘</span>
+          </div>
+          <p class="sub" id="hero-sub">기상 07:00 (내일) · 7시간 30분 수면 (5사이클) + 입면 15분</p>
+        </div>
+        <div class="moon-badge" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="76" height="76"><path d="M40 12a20 20 0 1 0 12 34A16.5 16.5 0 1 1 40 12z" fill="#f6b26b"/></svg>
+        </div>
+      </article>
+
+      <!-- 02 수면 사이클 -->
+      <article class="card card-cycles">
+        <header class="card-head">
+          <span class="kicker"><i>02</i> <span id="cycles-kicker">수면 사이클별 취침 시각</span></span>
+          <span class="chip">90분 × 사이클</span>
+        </header>
+        <div class="cycle-rec" id="cycle-rec">
+          <div class="cycle-info">
+            <span class="cycle-badge">★ 가장 개운한 추천</span>
+            <span class="cycle-len"><b id="rec-len">7시간 30분</b> 수면 · <span id="rec-cyc">5사이클</span></span>
+          </div>
+          <div class="cycle-time"><span id="rec-time">23:15</span><span class="ct-day" id="rec-day">오늘</span></div>
+        </div>
+        <div class="cycle-grid" id="cycle-grid">
+          <div class="cycle-sm"><span class="cycle-len"><b>9시간</b> · 6사이클</span><span class="cycle-time">22:00</span><span class="ct-day">오늘</span><span class="cycle-tag">푹 자는 날</span></div>
+          <div class="cycle-sm"><span class="cycle-len"><b>6시간</b> · 4사이클</span><span class="cycle-time">00:45</span><span class="ct-day">내일</span><span class="cycle-tag">바쁜 날 최소</span></div>
+          <div class="cycle-sm"><span class="cycle-len"><b>4시간 30분</b> · 3사이클</span><span class="cycle-time">02:15</span><span class="ct-day">내일</span><span class="cycle-tag">최소한만</span></div>
+        </div>
+      </article>
+
+      <!-- 03 카페인 -->
+      <article class="card card-caffeine">
+        <header class="card-head">
+          <span class="kicker"><i>03</i> 마지막 커피 마지노선</span>
+          <span class="chip" id="caf-chip">취침 23:15 기준</span>
+        </header>
+        <div class="caf-body">
+          <div class="caf-left">
+            <div class="cutoff" id="cutoff-6">
+              <div class="cutoff-head"><span class="cutoff-lbl">보통 · 취침 6시간 전</span><span class="cutoff-tag" id="cut-6-tag">권장</span></div>
+              <div class="cutoff-time"><span id="cut-6">17:15</span><span class="ct-day" id="cut-6-day">오늘</span></div>
+            </div>
+            <div class="cutoff" id="cutoff-8">
+              <div class="cutoff-head"><span class="cutoff-lbl">민감 · 취침 8시간 전</span><span class="cutoff-tag" id="cut-8-tag">안전</span></div>
+              <div class="cutoff-time"><span id="cut-8">15:15</span><span class="ct-day" id="cut-8-day">오늘</span></div>
+            </div>
+            <p class="caf-now" id="caf-now">지금 마셔도 돼요 — 마지노선은 오늘 17:15예요.</p>
+          </div>
+          <div class="chart-wrap">
+            <p class="chart-cap">마지노선 시각에 마셨을 때 남는 카페인 (mg)</p>
+            <svg id="caf-chart" viewBox="0 0 640 270" role="img" aria-labelledby="caf-chart-title"><title id="caf-chart-title">카페인 잔여량 타임라인 차트</title></svg>
+            <div class="legend">
+              <span class="lg"><i class="lg-dot lg-am"></i>아메리카노 150mg</span>
+              <span class="lg"><i class="lg-dot lg-en"></i>에너지드링크 80mg</span>
+              <span class="lg-note" id="caf-legend-note">반감기 5시간(보통) 기준</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 04 파워낮잠 -->
+      <article class="card card-nap">
+        <div class="nap-main">
+          <span class="kicker"><i>04</i> 20분 파워낮잠 추천 시간대</span>
+          <div class="nap-window-row">
+            <span class="nap-window" id="nap-window">13:00 – 14:00</span>
+            <span class="day-tag" id="nap-day">오늘</span>
+          </div>
+        </div>
+        <div class="nap-side">
+          <p class="sub" id="nap-sub">가장 좋은 타이밍은 <b>13:30 ~ 13:50</b> (20분)</p>
+          <span class="chip">기상 6~7시간 후 · 졸음이 오는 시간대</span>
+        </div>
+      </article>
+
+      <!-- 05 결과 카드 저장 -->
+      <article class="card card-share">
+        <header class="card-head">
+          <span class="kicker"><i>05</i> 결과 카드 저장</span>
+          <span class="chip">1080 × 1920</span>
+        </header>
+        <div class="share-body">
+          <canvas id="share-canvas" class="share-canvas" width="1080" height="1920" role="img" aria-label="수면 골든타임 요약 카드 미리보기"></canvas>
+          <div class="share-controls">
+            <p class="share-desc">오늘 밤 취침·기상 시각과 커피 마지노선을 세로형 한 장 카드(1080×1920)로 저장해요.<br class="br-desktop"> 숏츠 스틸컷이나 커뮤니티 게시글에 그대로 쓸 수 있어요.</p>
+            <p class="hint">카드에는 지금 계산한 시각이 그대로 담겨요.</p>
+            <button class="btn-download" id="btn-download" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>
+              결과 카드 저장 (PNG)
+            </button>
+            <p class="save-status" id="save-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </article>
+    </section>
+  </div>
+
+  <p class="disclaimer" role="note">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16.5v.01"/></svg>
+    <span><b>개인차가 있는 일반 참고 기준이며 의학적 진단이 아닙니다.</b> 수면 사이클(90분)·입면 시간·카페인 반감기(보통 5시간, 민감 7시간)는 평균적인 값이에요. 잦은 불면이나 심한 주간 졸림이 이어지면 수면 클리닉 등 전문가와 상담해 보세요.</span>
+  </p>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">Made by <b>EROUN</b> · 이로운연구소</div>
+    <div class="foot-links">
+      <a href="https://www.youtube.com/channel/UCIQdajk1M1nU0Gf5kGkwKow" target="_blank" rel="noopener">유튜브 · 이로운연구소</a>
+      <a href="mailto:eroun.office.official@gmail.com">eroun.office.official@gmail.com</a>
+    </div>
+    <p class="foot-tags">#이로운연구소 #수면계산기 #카페인 #숙면 #골든타임</p>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>

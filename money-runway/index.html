@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>내 돈 생존 계산기 — 비상금으로 버틸 수 있는 기간·목표 자산 도달 계산 | 이로운연구소</title>
+<meta name="description" content="현금·월 고정비·저축액만 넣으면 생존 런웨이(몇 개월 버티는지), 목표 자산까지 걸리는 기간, 고정비 10% 절감 효과를 바로 계산해 주는 무료 웹앱. 로그인 없음, 입력한 숫자는 서버로 전송되지 않아요. 이로운연구소(EROUN) 라이프 툴.">
+<meta name="theme-color" content="#0a0e13">
+<link rel="canonical" href="https://eroun-lab.github.io/money-runway/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://eroun-lab.github.io/money-runway/">
+<meta property="og:title" content="내 돈 생존 계산기 · 이로운연구소">
+<meta property="og:description" content="비상금으로 몇 개월 버틸 수 있을까? 목표 자산까지는 몇 년 몇 개월? 입력 즉시 계산하고 결과 카드로 저장해 보세요.">
+<meta property="og:site_name" content="이로운연구소 EROUN">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0e13'/%3E%3Cpath d='M18 44V20h20v6H26v3h10v6H26v3h12v6z' fill='%2334d399'/%3E%3Ccircle cx='46' cy='42' r='4' fill='%23fbbf24'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="bg-grid" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#" aria-label="이로운연구소 EROUN">
+      <svg class="brand-mark" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#111c17" stroke="#2b6a55" stroke-width="2"/><path d="M18 44V20h20v6H26v3h10v6H26v3h12v6z" fill="#34d399"/><circle cx="46" cy="42" r="4" fill="#fbbf24"/></svg>
+      <span class="brand-text"><b>이로운연구소</b><span>EROUN · LIFE TOOL</span></span>
+    </a>
+    <span class="privacy-chip">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      100% 브라우저 계산 · 서버 전송 없음
+    </span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">MONEY RUNWAY · 내 돈 생존 계산기</p>
+    <h1>내 돈, 앞으로 <em>몇 개월</em> 버틸 수 있을까?</h1>
+    <p class="lede">현금·고정비·저축액만 넣으면 생존 런웨이, 목표 자산까지 걸리는 시간, 고정비 10%를 줄였을 때의 차이까지 바로 보여줘요. 입력한 숫자는 이 기기 밖으로 나가지 않아요.</p>
+  </section>
+
+  <div class="layout">
+    <!-- ───────── 입력 패널 ───────── -->
+    <section class="panel inputs" aria-label="숫자 입력">
+      <div class="panel-head">
+        <h2>내 숫자 넣기</h2>
+        <span class="unit-note">단위 · 만 원</span>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="cash-num">현재 현금·비상금</label>
+          <div class="num-wrap"><input id="cash-num" class="num" type="number" inputmode="numeric" min="0" max="999999" step="10" value="600" aria-describedby="cash-hint"><span class="unit">만 원</span></div>
+        </div>
+        <input id="cash-range" class="range" type="range" min="0" max="5000" step="10" value="600" aria-label="현재 현금·비상금 슬라이더 (만 원)">
+        <p class="hint" id="cash-hint">지금 당장 꺼내 쓸 수 있는 돈</p>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="fixed-num">월 필수 고정비</label>
+          <div class="num-wrap"><input id="fixed-num" class="num" type="number" inputmode="numeric" min="0" max="999999" step="5" value="150" aria-describedby="fixed-hint"><span class="unit">만 원</span></div>
+        </div>
+        <input id="fixed-range" class="range" type="range" min="0" max="1000" step="5" value="150" aria-label="월 필수 고정비 슬라이더 (만 원)">
+        <p class="hint" id="fixed-hint">주거·통신·식비·보험 등 매달 반드시 나가는 돈</p>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="save-num">월 평균 저축·투자액</label>
+          <div class="num-wrap"><input id="save-num" class="num" type="number" inputmode="numeric" min="0" max="999999" step="5" value="50" aria-describedby="save-hint"><span class="unit">만 원</span></div>
+        </div>
+        <input id="save-range" class="range" type="range" min="0" max="500" step="5" value="50" aria-label="월 평균 저축·투자액 슬라이더 (만 원)">
+        <p class="hint" id="save-hint">매달 목표 자산을 위해 새로 넣는 돈</p>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="rate-range">연 예상 수익률</label>
+          <div class="num-wrap"><output id="rate-out" class="num-static" for="rate-range">4.0</output><span class="unit">%</span></div>
+        </div>
+        <input id="rate-range" class="range range-accent" type="range" min="0" max="15" step="0.5" value="4" aria-label="연 예상 수익률 슬라이더 (퍼센트)">
+        <p class="hint">예금·채권·ETF를 섞은 평균 기대 수익률. 0%면 단순 합산이에요.</p>
+      </div>
+
+      <div class="field field-last">
+        <div class="field-head">
+          <label for="goal-num">목표 자산</label>
+          <div class="num-wrap"><input id="goal-num" class="num" type="number" inputmode="numeric" min="0" max="9999999" step="100" value="10000" aria-describedby="goal-hint"><span class="unit">만 원</span></div>
+        </div>
+        <div class="presets" role="group" aria-label="목표 자산 프리셋">
+          <button type="button" class="preset" data-goal="10000">1억</button>
+          <button type="button" class="preset" data-goal="30000">3억</button>
+          <button type="button" class="preset" data-goal="50000">5억</button>
+          <button type="button" class="preset" data-goal="100000">10억</button>
+        </div>
+        <p class="hint" id="goal-hint">만 원 단위로 직접 입력해도 돼요. 예: 1억 = 10,000</p>
+      </div>
+    </section>
+
+    <!-- ───────── 결과 ───────── -->
+    <section class="results" aria-label="계산 결과">
+      <!-- 01 생존 런웨이 -->
+      <article class="card card-runway">
+        <header class="card-head">
+          <span class="kicker"><i>01</i> 생존 런웨이</span>
+          <span class="badge badge-safe" id="runway-badge">안전</span>
+        </header>
+        <div class="big-line">
+          <span class="big-num" id="runway-months">4.0</span><span class="big-unit">개월</span>
+        </div>
+        <p class="sub" id="runway-sub"><b>D-122</b> · 약 122일 · 현금이 바닥나기까지</p>
+        <div class="zone">
+          <div class="zone-inner">
+            <div class="zone-bar" aria-hidden="true"><span class="seg seg-risk"></span><span class="seg seg-warn"></span><span class="seg seg-safe"></span></div>
+            <span class="zone-marker" id="zone-marker" aria-hidden="true"></span>
+          </div>
+          <div class="zone-labels" aria-hidden="true"><span style="left:0">0</span><span style="left:25%">3개월</span><span style="left:50%">6개월</span><span style="right:0">12개월+</span></div>
+        </div>
+        <p class="formula" id="runway-formula">현금 600만 원 ÷ 월 고정비 150만 원 = 4.0개월</p>
+      </article>
+
+      <!-- 02 목표 자산 도달 -->
+      <article class="card card-goal">
+        <header class="card-head">
+          <span class="kicker"><i>02</i> 목표 자산 도달</span>
+          <span class="chip" id="goal-chip">목표 1억 원</span>
+        </header>
+        <div class="mid-line" id="goal-value"><span class="mid-num">3</span><span class="mid-unit">년</span><span class="mid-num">5</span><span class="mid-unit">개월</span></div>
+        <p class="sub" id="goal-sub">월 50만 원 저축 · 연 4.0% 복리</p>
+        <p class="formula">복리 공식 · FV = 현재 자산×(1+r)<sup>n</sup> + 월저축×((1+r)<sup>n</sup>−1)÷r (r = 연수익률÷12, n = 개월)</p>
+      </article>
+
+      <!-- 03 고정비 10% 절감 -->
+      <article class="card card-cut">
+        <header class="card-head">
+          <span class="kicker"><i>03</i> 고정비 10% 줄이면?</span>
+        </header>
+        <div class="cut-grid">
+          <div class="cut-item">
+            <span class="cut-label">생존 기간</span>
+            <span class="cut-val cut-em" id="cut-runway">+0.4개월</span>
+            <span class="cut-before" id="cut-runway-before">4.0 → 4.4개월</span>
+          </div>
+          <div class="cut-item">
+            <span class="cut-label">목표 도달</span>
+            <span class="cut-val cut-amber" id="cut-goal">−1개월</span>
+            <span class="cut-before" id="cut-goal-before">3년 5개월 → 3년 4개월</span>
+          </div>
+        </div>
+        <p class="hint" id="cut-hint">줄인 고정비(월 15만 원)를 그대로 저축·투자에 더한다고 가정했어요.</p>
+      </article>
+
+      <!-- 04 결과 카드 저장 -->
+      <article class="card card-share">
+        <header class="card-head">
+          <span class="kicker"><i>04</i> 결과 카드 저장</span>
+          <span class="chip">1080 × 1920</span>
+        </header>
+        <div class="share-body">
+          <canvas id="share-canvas" class="share-canvas" width="1080" height="1920" role="img" aria-label="결과 요약 카드 미리보기"></canvas>
+          <div class="share-controls">
+            <p class="share-desc">세로형 한 장 요약 카드(1080×1920)로 저장해요. 숏츠 스틸컷이나<br class="br-desktop"> 커뮤니티 게시글에 그대로 쓸 수 있어요.</p>
+            <label class="switch" for="toggle-numbers">
+              <input type="checkbox" id="toggle-numbers" checked>
+              <span class="switch-ui" aria-hidden="true"></span>
+              <span class="switch-label">개인 숫자 노출</span>
+            </label>
+            <p class="hint" id="share-hint">끄면 금액·개월 수를 가린 채로 저장돼요. (단계 배지와 제목만 남아요)</p>
+            <button class="btn-download" id="btn-download" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>
+              결과 카드 저장 (PNG)
+            </button>
+            <p class="save-status" id="save-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </article>
+    </section>
+  </div>
+
+  <section class="note" aria-label="계산 기준 안내">
+    <h2>이렇게 계산했어요</h2>
+    <ul>
+      <li><b>생존 런웨이</b> = 현재 현금·비상금 ÷ 월 필수 고정비. 남은 개월 수를 1개월 = 30.44일로 환산해 D-day로 표시해요.</li>
+      <li><b>단계 기준</b> · 안전 6개월 이상 / 주의 3개월 이상 6개월 미만 / 위험 3개월 미만. 널리 쓰이는 “비상금 3~6개월” 기준을 참고한 거예요.</li>
+      <li><b>목표 자산 도달 기간</b> = 매달 월 저축액을 넣고 연 수익률을 월 복리(r = 연수익률÷12)로 적용한 공식의 해예요. 세금과 물가 상승은 반영하지 않아요.</li>
+      <li><b>고정비 10% 절감</b> = 월 고정비를 10% 줄여 생존 기간이 얼마나 늘고, 줄인 금액을 저축·투자에 그대로 더했을 때 목표 도달이 얼마나 빨라지는지 비교한 거예요.</li>
+      <li>참고용 산수 도구예요. 투자 권유나 재무 진단이 아니며, 모든 계산은 브라우저 안에서만 이뤄져 입력값이 어디로도 전송되지 않아요.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">Made by <b>EROUN</b> · 이로운연구소</div>
+    <div class="foot-links">
+      <a href="https://www.youtube.com/channel/UCIQdajk1M1nU0Gf5kGkwKow" target="_blank" rel="noopener">유튜브 · 이로운연구소</a>
+      <a href="mailto:eroun.office.official@gmail.com">eroun.office.official@gmail.com</a>
+    </div>
+    <p class="foot-tags">#이로운연구소 #생존계산기 #비상금 #월급관리 #경제적자유</p>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>

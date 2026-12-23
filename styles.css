@@ -350,19 +350,34 @@ main {
   pointer-events: none;
   transition: opacity 0.3s ease;
 }
-.grid .card:nth-child(2) .card-glow {
-  background: radial-gradient(circle, rgba(224, 62, 74, 0.34), transparent 68%);
-}
 .card.live:hover {
   transform: translateY(-4px);
   border-color: rgba(29, 99, 220, 0.55);
   box-shadow: 0 30px 60px -34px rgba(29, 99, 220, 0.9);
 }
-.grid .card:nth-child(2):hover {
+.card.live:hover .card-glow { opacity: 0.85; }
+
+/* 카드별 강조색 — 태극 청(기본) · 홍 · 황동 · 청록 · 앰버 */
+.card.accent-red .card-glow { background: radial-gradient(circle, rgba(224, 62, 74, 0.34), transparent 68%); }
+.card.accent-red.live:hover {
   border-color: rgba(224, 62, 74, 0.48);
   box-shadow: 0 30px 60px -34px rgba(224, 62, 74, 0.85);
 }
-.card.live:hover .card-glow { opacity: 0.85; }
+.card.accent-gold .card-glow { background: radial-gradient(circle, rgba(201, 169, 120, 0.32), transparent 68%); }
+.card.accent-gold.live:hover {
+  border-color: rgba(201, 169, 120, 0.52);
+  box-shadow: 0 30px 60px -34px rgba(201, 169, 120, 0.8);
+}
+.card.accent-green .card-glow { background: radial-gradient(circle, rgba(52, 211, 153, 0.28), transparent 68%); }
+.card.accent-green.live:hover {
+  border-color: rgba(52, 211, 153, 0.5);
+  box-shadow: 0 30px 60px -34px rgba(52, 211, 153, 0.85);
+}
+.card.accent-amber .card-glow { background: radial-gradient(circle, rgba(246, 178, 107, 0.28), transparent 68%); }
+.card.accent-amber.live:hover {
+  border-color: rgba(246, 178, 107, 0.5);
+  box-shadow: 0 30px 60px -34px rgba(246, 178, 107, 0.85);
+}
 
 .card-top {
   display: flex;
@@ -394,6 +409,21 @@ main {
   color: var(--gray);
   background: rgba(247, 245, 240, 0.05);
   border-color: rgba(247, 245, 240, 0.12);
+}
+.tile-gold {
+  color: #E4C690;
+  background: rgba(201, 169, 120, 0.13);
+  border-color: rgba(201, 169, 120, 0.34);
+}
+.tile-green {
+  color: #6EE7B7;
+  background: rgba(52, 211, 153, 0.12);
+  border-color: rgba(52, 211, 153, 0.32);
+}
+.tile-amber {
+  color: #F8C68D;
+  background: rgba(246, 178, 107, 0.12);
+  border-color: rgba(246, 178, 107, 0.32);
 }
 
 .badge {
@@ -482,6 +512,43 @@ main {
   transition: transform 0.25s ease;
 }
 .card:hover .go svg { transform: translateX(3px); }
+
+/* ---------- 2b. 대표(가로형) 카드 — 삶 시리즈 ---------- */
+.grid .card.wide {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 30px;
+  align-items: center;
+}
+.card.wide .wide-body { min-width: 0; }
+.card.wide .card-top { margin-bottom: 18px; }
+.card.wide .desc { margin-bottom: 0; }
+.card.wide .ep-list {
+  list-style: none;
+  margin: 0;
+  padding: 4px 0 4px 28px;
+  border-left: 1px dashed rgba(247, 245, 240, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.card.wide .ep-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  white-space: nowrap;
+  font-size: 13px;
+  color: rgba(247, 245, 240, 0.82);
+}
+.card.wide .ep-no {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: rgba(228, 198, 144, 0.78);
+  font-variant-numeric: tabular-nums;
+}
+.card.wide .card-foot { grid-column: 1 / -1; }
 
 /* ---------- 3. 출시 예정 티저 ---------- */
 .card.teaser {
@@ -700,6 +767,16 @@ main {
 /* ---------- 반응형 ---------- */
 @media (max-width: 860px) {
   .grid { grid-template-columns: 1fr; }
+  .grid .card.wide { grid-template-columns: 1fr; }
+  .card.wide .ep-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin-top: 16px;
+    padding: 14px 0 0;
+    border-left: 0;
+    border-top: 1px dashed rgba(247, 245, 240, 0.14);
+  }
   .channels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .card.teaser { grid-template-columns: 1fr; }
   .teaser-side {
