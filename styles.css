@@ -315,6 +315,43 @@ main {
   animation: pulse 2.4s ease-out infinite;
 }
 
+/* ---------- 1b. 두 기둥 선반 ---------- */
+.shelf { margin-top: 30px; }
+.shelf + .shelf { margin-top: 46px; }
+.shelf-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  padding: 0 2px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.shelf-no {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--blue);
+  font-variant-numeric: tabular-nums;
+}
+.shelf-dot { font-size: 12px; color: var(--dim); }
+.shelf-title {
+  margin: 0;
+  font-size: clamp(20px, 2.5vw, 25px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: var(--paper);
+}
+.shelf-note {
+  font-size: 12.5px;
+  letter-spacing: 0.005em;
+  color: var(--gray);
+}
+.shelf-history .shelf-no { color: #E4C690; }
+.shelf-history .shelf-head { border-bottom-color: rgba(201, 169, 120, 0.30); }
+.shelf-today .shelf-head { border-bottom-color: rgba(29, 99, 220, 0.32); }
+.shelf .grid { margin-top: 16px; }
+
 /* ---------- 2. 웹앱 카드 ---------- */
 .grid {
   display: grid;
@@ -558,6 +595,7 @@ main {
   color: rgba(228, 198, 144, 0.78);
   font-variant-numeric: tabular-nums;
 }
+.card.wide:not(.accent-gold) .ep-no { color: rgba(127, 169, 247, 0.88); }
 .card.wide .card-foot { grid-column: 1 / -1; }
 
 /* ---------- 4. 채널 ---------- */
@@ -698,6 +736,10 @@ main {
   .hero h1 .en { display: block; margin: 10px 0 0; font-size: 11px; letter-spacing: 0.42em; transform: none; }
   .chips { margin-top: 22px; }
   .section { padding-top: 38px; }
+  .shelf { margin-top: 26px; }
+  .shelf + .shelf { margin-top: 38px; }
+  .shelf-title { font-size: 20px; }
+  .shelf-note { flex-basis: 100%; font-size: 12px; }
   .card { padding: 20px 20px 18px; border-radius: 18px; }
   .card h3, .t-title { font-size: 20px; }
   .card-foot { flex-wrap: wrap; }

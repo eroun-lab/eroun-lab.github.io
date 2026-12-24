@@ -333,7 +333,8 @@
     /* 헤더 */
     crescent(c, L + 16, 140, 20, '#f6b26b');
     txt(c, 'EROUN · 이로운연구소', L + 48, 152, `700 34px ${SANS}`, '#f2f3ff');
-    txt(c, 'SLEEP RHYTHM', R, 150, `600 26px ${MONO}`, '#9aa2cc', 'right');
+    txt(c, '허준의 밤잠 처방', R, 142, `700 31px ${SANS}`, '#d6dbf5', 'right');
+    txt(c, 'HEO JUN · SLEEP RHYTHM', R, 174, `600 19px ${MONO}`, '#7a83b0', 'right');
     c.strokeStyle = 'rgba(255,255,255,0.14)'; c.lineWidth = 2;
     c.beginPath(); c.moveTo(L, 204); c.lineTo(R, 204); c.stroke();
 
@@ -411,7 +412,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `eroun-sleep-rhythm-${dateStamp()}.png`;
+      a.download = `eroun-heojun-sleep-${dateStamp()}.png`;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -486,7 +487,7 @@
   render();
   drawCard();
   if (document.fonts && document.fonts.ready) {
-    const kr = '오늘밤수면골든타임취침기상마지막커피마지노선시간전기준분사이클반감기표낮잠파워다른옵션나도계산해보기개인차가있는일반참고기준이며의학적진단이아닙니다취침·기상·';
+    const kr = '오늘밤수면골든타임취침기상마지막커피마지노선시간전기준분사이클반감기표낮잠파워다른옵션나도계산해보기개인차가있는일반참고기준이며의학적진단이아닙니다취침·기상·허준의밤잠처방';
     Promise.all([
       document.fonts.load('700 40px "Noto Sans KR"', kr),
       document.fonts.load('500 30px "Noto Sans KR"', kr),

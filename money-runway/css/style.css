@@ -1,5 +1,5 @@
 /* ───────────────────────────────────────────────
-   내 돈 생존 계산기 · EROUN 이로운연구소
+   김만덕의 비상금 금고 · EROUN 이로운연구소
    Clean editorial dark / slate fintech
    ─────────────────────────────────────────────── */
 :root{
@@ -87,6 +87,25 @@ h1{
 }
 h1 em{ font-style:normal; color:var(--emerald); }
 .lede{ margin-top:12px; max-width:680px; color:var(--muted); font-size:15px; line-height:1.65; }
+
+/* ── 역사 한 줄 ── */
+.history{
+  margin-top:18px; max-width:860px; padding:14px 18px 13px;
+  border:1px solid var(--line); border-left:3px solid var(--emerald);
+  border-radius:14px;
+  background:linear-gradient(180deg, rgba(52,211,153,.07), rgba(255,255,255,.015));
+}
+.history-head{ display:flex; align-items:center; gap:8px; font-size:12.5px; font-weight:800; letter-spacing:.01em; color:#e3ebf3; }
+.history-tag{
+  display:inline-flex; align-items:center; padding:3px 9px; border-radius:999px;
+  font:700 10.5px var(--mono); letter-spacing:.1em; color:#06231a; background:var(--emerald);
+}
+.history-body{ margin-top:8px; font-size:13px; line-height:1.68; color:#b6c2d1; }
+.history-body b{ color:#e8eef5; font-weight:700; }
+.history-bridge{ margin-top:6px; font-size:13px; line-height:1.6; color:var(--emerald-soft); font-weight:700; }
+.history-src{ margin-top:10px; font-size:11.5px; color:var(--dim); line-height:1.7; }
+.history-src a{ color:#a9b7c6; text-decoration:none; border-bottom:1px dotted rgba(255,255,255,.28); }
+.history-src a:hover{ color:#eef2f6; }
 
 .layout{ display:grid; grid-template-columns:380px minmax(0,1fr); gap:20px; align-items:start; }
 
@@ -330,6 +349,8 @@ h1 em{ font-style:normal; color:var(--emerald); }
   .privacy-chip{ display:none; }
   .hero{ padding:20px 0 16px; }
   .lede{ font-size:14px; }
+  .history{ padding:12px 14px; }
+  .history-body, .history-bridge{ font-size:12.5px; }
   .card{ padding:18px 18px 16px; }
   .share-body{ grid-template-columns:minmax(0,1fr); gap:14px; }
   .share-canvas{ width:132px; }

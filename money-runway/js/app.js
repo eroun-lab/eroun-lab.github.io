@@ -1,5 +1,5 @@
 /* ──────────────────────────────────────────────────────────────
-   내 돈 생존 계산기 · 이로운연구소 (EROUN) — 100% 클라이언트 계산
+   김만덕의 비상금 금고 · 이로운연구소 (EROUN) — 100% 클라이언트 계산
    ────────────────────────────────────────────────────────────── */
 (() => {
   'use strict';
@@ -269,7 +269,8 @@
     c.fillStyle = '#34d399';
     c.beginPath(); c.arc(L + 13, 140, 13, 0, Math.PI * 2); c.fill();
     txt(c, 'EROUN · 이로운연구소', L + 42, 152, `800 34px ${SANS}`, '#f1f5f9');
-    txt(c, 'MONEY RUNWAY', R, 150, `600 26px ${MONO}`, '#8fa0b3', 'right');
+    txt(c, '김만덕의 비상금 금고', R, 142, `700 31px ${SANS}`, '#c7d2dd', 'right');
+    txt(c, 'KIM MANDEOK · VAULT', R, 174, `600 19px ${MONO}`, '#6b7c8f', 'right');
     c.strokeStyle = 'rgba(255,255,255,0.14)'; c.lineWidth = 2;
     c.beginPath(); c.moveTo(L, 204); c.lineTo(R, 204); c.stroke();
 
@@ -405,7 +406,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `eroun-money-runway-${dateStamp()}.png`;
+      a.download = `eroun-kimmandeok-vault-${dateStamp()}.png`;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -462,7 +463,7 @@
     document.fonts.ready.then(() => { drawCard(); });
     Promise.all([
       document.fonts.load('800 100px "Noto Sans KR"', '생존런웨이목표자산도달고정비줄이면월저축연복리현재만원년개월이미달성불가변화없음가능안전주의위험비공개'),
-      document.fonts.load('700 40px "Noto Sans KR"', '생존런웨이목표자산도달고정비줄이면생존기간목표도달나도계산해보기이로운연구소'),
+      document.fonts.load('700 40px "Noto Sans KR"', '생존런웨이목표자산도달고정비줄이면생존기간목표도달나도계산해보기이로운연구소김만덕의비상금금고'),
       document.fonts.load('600 30px "Noto Sans KR"', '생존기간목표도달월만원저축연복리현재참고용계산투자권유아님입력값은기기에만줄인돈은저축투자에더한다고가정'),
       document.fonts.load('500 30px "Noto Sans KR"', '월만원저축연복리현재목표저축수익률비공개참고용계산투자권유아님입력값은기기에만줄인돈은저축투자에더한다고가정'),
       document.fonts.load('800 224px "JetBrains Mono"', '0123456789.+−·'),

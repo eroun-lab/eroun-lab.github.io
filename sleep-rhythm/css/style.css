@@ -1,5 +1,5 @@
 /* ───────────────────────────────────────────────
-   수면·카페인 골든타임 계산기 · EROUN 이로운연구소
+   허준의 밤잠 처방 · EROUN 이로운연구소
    Calm midnight-indigo + soft warm amber, editorial
    ─────────────────────────────────────────────── */
 :root{
@@ -93,6 +93,26 @@ h1{
 }
 h1 em{ font-style:normal; color:var(--amber); text-shadow:0 0 28px rgba(246,178,107,.35); }
 .lede{ margin-top:12px; max-width:680px; color:var(--muted); font-size:15px; line-height:1.7; }
+
+/* ── 역사 한 줄 ── */
+.history{
+  margin-top:18px; max-width:860px; padding:14px 18px 13px;
+  border:1px solid var(--line); border-left:3px solid var(--amber);
+  border-radius:14px;
+  background:linear-gradient(180deg, rgba(246,178,107,.08), rgba(255,255,255,.015));
+}
+.history-head{ display:flex; align-items:center; gap:8px; font-size:12.5px; font-weight:700; letter-spacing:.01em; color:#e6e9ff; }
+.history-tag{
+  display:inline-flex; align-items:center; padding:3px 9px; border-radius:999px;
+  font:700 10.5px var(--mono); letter-spacing:.1em; color:#2a1704; background:var(--amber);
+}
+.history-body{ margin-top:8px; font-size:13px; line-height:1.72; color:#b8bfe3; }
+.history-body b{ color:#ffe7c8; font-weight:700; }
+.history-bridge{ margin-top:7px; font-size:13px; line-height:1.6; color:var(--amber-soft); font-weight:700; }
+.history-note{ margin-top:6px; padding-top:7px; border-top:1px dashed var(--line); font-size:12px; line-height:1.65; color:var(--dim); }
+.history-src{ margin-top:8px; font-size:11.5px; color:var(--dim); line-height:1.7; }
+.history-src a{ color:#a6add3; text-decoration:none; border-bottom:1px dotted rgba(255,255,255,.28); }
+.history-src a:hover{ color:#eef0ff; }
 
 .layout{ display:grid; grid-template-columns:380px minmax(0,1fr); gap:20px; align-items:start; }
 
@@ -405,6 +425,8 @@ h1 em{ font-style:normal; color:var(--amber); text-shadow:0 0 28px rgba(246,178,
   .privacy-chip{ display:none; }
   .hero{ padding:20px 0 16px; }
   .lede{ font-size:14px; }
+  .history{ padding:12px 14px; }
+  .history-body, .history-bridge{ font-size:12.5px; }
   .card{ padding:17px 16px 16px; }
   .moon-badge{ width:72px; height:72px; }
   .moon-badge svg{ width:52px; height:52px; }
