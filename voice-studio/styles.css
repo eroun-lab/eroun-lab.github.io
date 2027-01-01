@@ -1134,6 +1134,7 @@ button, .btn-secondary, .btn-primary, .btn-ghost, .btn-danger-ghost, .btn-record
   .step h2 { font-size: 17.5px; }
   .consent-sentence { font-size: 15.5px; }
   .clip-result { padding: 14px; }
+  .footer-dot { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
